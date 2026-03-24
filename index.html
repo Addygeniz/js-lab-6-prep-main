@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript Warmup — Lab 6 Warmup</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+  <script src="./assets/script.js" defer></script>
+</head>
+
+<body>
+
+  <header>
+    <h1>JavaScript Warmup</h1>
+    <p>
+      Five puzzles to prepare you for Lab 6 Warmup. Work through them in order — each one
+      builds on the last. Write your solutions in <code>script.js</code>.
+      Open your browser console (<kbd>F12</kbd> → Console) to check your output.
+    </p>
+  </header>
+
+  <main>
+
+    <!-- ── Puzzle 1 ───────────────────────────────────── -->
+    <section id="puzzle-1">
+      <header>
+        <h2>Puzzle 1 — Variables &amp; Type Coercion</h2>
+        <p>Skills: <code>let</code> / <code>const</code>, functions, <code>Number()</code>, <code>console.log()</code>
+        </p>
+      </header>
+
+      <h3>Your Task</h3>
+      <p>
+        Two values are already declared in <code>script.js</code> as strings.
+        Your job is to write a <code>multiply(a, b)</code> function and investigate
+        what happens when you pass strings to it.
+      </p>
+      <ol>
+        <li>Write a function called <code>multiply(a, b)</code> that returns the product of <code>a</code> and
+          <code>b</code>.
+        </li>
+        <li>Call <code>multiply(pricePerUnit, quantity)</code> with the raw string variables and log the result. What do
+          you see?</li>
+        <li>Now fix the call using <code>Number()</code> so the result is a proper number.</li>
+        <li>Log <code>pricePerUnit</code>, <code>quantity</code>, and the corrected result.</li>
+      </ol>
+
+      <pre><code>// script.js — Puzzle 1 starter
+const pricePerUnit = "12";
+const quantity = "8";
+
+// TODO: write multiply(a, b)
+
+// TODO: call it with raw strings — log what you get
+
+// TODO: fix it with Number() and log: pricePerUnit, quantity, and the result
+</code></pre>
+
+      <p class="expected-output">Expected console output: <samp>12 8 96</samp></p>
+    </section>
+
+    <!-- ── Puzzle 2 ───────────────────────────────────── -->
+    <section id="puzzle-2">
+      <header>
+        <h2>Puzzle 2 — Conditionals</h2>
+        <p>Skills: <code>if</code>, <code>else if</code>, <code>else</code>, comparison operators</p>
+      </header>
+
+      <h3>Your Task</h3>
+      <p>
+        Using the numeric total you calculated in Puzzle 1, write a conditional block
+        that logs a status message to the console depending on the value:
+      </p>
+      <ul>
+        <li>Greater than <code>150</code> → log <samp>"Over budget"</samp></li>
+        <li>Greater than <code>75</code> → log <samp>"Getting close"</samp></li>
+        <li>Otherwise → log <samp>"Within budget"</samp></li>
+      </ul>
+      <p>
+        Change the values of <code>pricePerUnit</code> and <code>quantity</code> in
+        your file to verify that all three branches work.
+      </p>
+
+      <pre><code>// script.js — Puzzle 2
+// Use the corrected total from Puzzle 1
+
+// TODO: if / else if / else block
+</code></pre>
+
+      <p class="expected-output">
+        Total 96 → <samp>Within budget</samp> &nbsp;|&nbsp;
+        Total 112 → <samp>Getting close</samp> &nbsp;|&nbsp;
+        Total 200 → <samp>Over budget</samp>
+      </p>
+    </section>
+
+    <!-- ── Puzzle 3 ───────────────────────────────────── -->
+    <section id="puzzle-3">
+      <header>
+        <h2>Puzzle 3 — Functions That Return Values</h2>
+        <p>Skills: functions, <code>return</code>, separating concerns</p>
+      </header>
+
+      <h3>Your Task</h3>
+      <p>
+        Refactor the logic from Puzzles 1 and 2 into two focused functions.
+        Neither function should log anything — they should only return a value.
+      </p>
+      <ul>
+        <li>
+          <code>calculateTotal(price, qty)</code> — accepts two numbers,
+          returns their product.
+        </li>
+        <li>
+          <code>getStatus(total)</code> — accepts a number, returns the
+          correct status string based on the same thresholds as Puzzle 2.
+        </li>
+      </ul>
+      <p>Call both functions together and log their outputs. Test at least three different combinations.</p>
+
+      <pre><code>// script.js — Puzzle 3
+
+// TODO: function calculateTotal(price, qty) { ... }
+
+// TODO: function getStatus(total) { ... }
+
+// TODO: call them and log results, e.g.:
+// const total = calculateTotal(12, 8);
+// console.log(total, getStatus(total));
+</code></pre>
+
+      <p class="expected-output">
+        Each call should log a number and a string, e.g. <samp>96 "Within budget"</samp>
+      </p>
+    </section>
+
+    <!-- ── Puzzle 4 ───────────────────────────────────── -->
+    <section id="puzzle-4">
+      <header>
+        <h2>Puzzle 4 — Rendering to the DOM</h2>
+        <p>Skills: <code>document.getElementById()</code>, <code>textContent</code></p>
+      </header>
+
+      <h3>Your Task</h3>
+      <p>
+        The output area below has two <code>&lt;span&gt;</code> elements waiting to be
+        populated. Using your functions from Puzzle 3:
+      </p>
+      <ul>
+        <li>Find the element with id <code>"p4-total"</code> and set its <code>textContent</code> to the calculated
+          total.</li>
+        <li>Find the element with id <code>"p4-status"</code> and set its <code>textContent</code> to the status string.
+        </li>
+        <li>Use <code>textContent</code> — not <code>innerHTML</code>.</li>
+      </ul>
+
+      <pre><code>// script.js — Puzzle 4
+
+// TODO: call calculateTotal() and getStatus() with values of your choice
+// TODO: get both span elements by id
+// TODO: set their textContent
+// Do NOT use innerHTML
+</code></pre>
+
+      <section class="live-output" aria-label="Live output for Puzzle 4">
+        <h3>Live Output</h3>
+        <p>Total: <span id="p4-total">—</span></p>
+        <p>Status: <span id="p4-status">—</span></p>
+      </section>
+
+      <p class="expected-output">
+        The <samp>—</samp> placeholders above should update when your script runs.
+      </p>
+    </section>
+
+    <!-- ── Puzzle 5 ───────────────────────────────────── -->
+    <section id="puzzle-5">
+      <header>
+        <h2>Puzzle 5 — Handling Form Input</h2>
+        <p>Skills: <code>submit</code> event, <code>event.preventDefault()</code>, reading input values</p>
+      </header>
+
+      <h3>Your Task</h3>
+      <p>
+        The form below has two inputs and a submit button. An event listener is already
+        wired up for you in <code>script.js</code> — your job is to fill in the handler body.
+      </p>
+      <ol>
+        <li>Read the values from both inputs using <code>document.getElementById()</code>.</li>
+        <li>Convert them to numbers using <code>Number()</code>.</li>
+        <li>Calculate the total and status using your functions from Puzzle 3.</li>
+        <li>Display the results in the output area below using <code>textContent</code>.</li>
+      </ol>
+
+      <pre><code>// script.js — Puzzle 5 (do not change this structure)
+const orderForm = document.getElementById("order-form");
+
+orderForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  // TODO: read values from #input-price and #input-qty
+  // TODO: convert both to numbers
+  // TODO: calculate total and get status using your Puzzle 3 functions
+  // TODO: update #p5-total and #p5-status with textContent
+
+});
+</code></pre>
+
+      <form id="order-form">
+        <label for="input-price">Price per unit</label>
+        <input type="number" id="input-price" placeholder="e.g. 12" min="0" required />
+
+        <label for="input-qty">Quantity</label>
+        <input type="number" id="input-qty" placeholder="e.g. 8" min="0" required />
+
+        <button type="submit">Calculate</button>
+      </form>
+
+      <section class="live-output" aria-label="Live output for Puzzle 5">
+        <h3>Result</h3>
+        <p>Total: <span id="p5-total">—</span></p>
+        <p>Status: <span id="p5-status">—</span></p>
+      </section>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Web 1 · Lab 6 Warmup · Write your solutions in <code>script.js</code></p>
+  </footer>
+
+</body>
+
+</html>
